@@ -58,7 +58,6 @@ st.title("Custom Document Chatbot")
 st.write("Upload a document and ask questions about its content.")
 
 api_key = st.text_input("Enter your Gemini API Key:", type="password")
-api_key = st.text_input("AQ.Ab8RN6IapK8Nw5e9KPthn9NydcSFCiUDtutK2LSwSEY-f2wuWA")
 
 if api_key:
     # FIX: Save the initialized client so it never closes across script re-runs 📚
