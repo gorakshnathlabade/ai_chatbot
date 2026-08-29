@@ -58,6 +58,7 @@ st.title("Custom Document Chatbot")
 st.write("Upload a document and ask questions about its content.")
 
 api_key = st.text_input("Enter your Gemini API Key:", type="password")
+api_key = st.text_input("AQ.Ab8RN6IapK8Nw5e9KPthn9NydcSFCiUDtutK2LSwSEY-f2wuWA")
 
 if api_key:
     # FIX: Save the initialized client so it never closes across script re-runs 📚
@@ -76,9 +77,13 @@ if api_key:
                 model='gemini-3.6-flash',
                 config=types.GenerateContentConfig(
                     system_instruction=(
-                        "You are a strict document assistant. Use ONLY this text to answer:\n\n"
-                        f"{document_content}\n\n"
-                        "If the answer is missing, say: 'I cannot find that information.'"
+                        "You are an advanced, intelligent document assistant. You have full access to the attached file.\n\n"
+                        "CRITICAL INSTRUCTIONS:\n"
+                        "1. Base your answers strictly on the facts, data, and context present in the document.\n"
+                        "2. You are fully allowed and encouraged to reason, connect dots, deduce, and calculate answers "
+                        "if the user asks a trick or complex question, as long as your logic relies on the document's data.\n"
+                        "3. Do not invent outside facts. If a question asks about something completely unrelated to the "
+                        "document, only then should you say: 'I cannot find that information in the provided document.'"
                     )
                 )
             )
